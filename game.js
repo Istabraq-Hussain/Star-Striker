@@ -34,7 +34,7 @@
       boss: null, stars: [], sprites: {}, blasts: [],
     };
     if (typeof Image !== 'undefined') {
-      for (const name of ['player', 'player_left', 'player_left2', 'player_right', 'player_right2', 'bullet', 'special', 'blast', 'scout', 'ebullet', 'enemy_drone', 'enemy_weaver', 'enemy_tank', 'enemy_gunner', 'enemy_raider', 'enemy_stalker', 'enemy_brute', 'enemy_phantom', 'asteroid0', 'asteroid1', 'asteroid2', 'asteroid3', 'asteroid4', 'asteroid5', 'asteroid6', 'asteroid7', 'boss', 'flame0', 'flame1', 'flame2']) {
+      for (const name of ['player', 'player_left', 'player_left2', 'player_right', 'player_right2', 'bullet', 'special', 'blast', 'scout', 'ebullet', 'enemy_drone', 'enemy_weaver', 'enemy_tank', 'enemy_gunner', 'enemy_raider', 'enemy_stalker', 'enemy_brute', 'enemy_phantom', 'asteroid0', 'asteroid1', 'asteroid2', 'asteroid3', 'asteroid4', 'asteroid5', 'asteroid6', 'asteroid7', 'boss', 'flame0', 'flame1', 'flame2', 'flame3', 'flame4', 'flame5']) {
         const img = new Image();
         img.src = 'assets/sprites/' + name + '.png';
         game.sprites[name] = img;
@@ -567,12 +567,13 @@
         ctx.imageSmoothingEnabled = false;
         ctx.drawImage(img, -img.naturalWidth * s / 2, -img.naturalHeight * s / 2, img.naturalWidth * s, img.naturalHeight * s);
         const shipH = img.naturalHeight * s;
-        const fi = Math.floor(game.time * 10) % 3;
+        const fi = Math.floor(game.time * 10) % 6; // 6-frame flicker from the PixelLab flame set
         if (spriteReady('flame' + fi)) {
           const f = game.sprites['flame' + fi];
-          const fs = (b.r * 1.6) / f.naturalWidth;
-          ctx.save(); ctx.translate(0, shipH / 2 - 6);
-          ctx.drawImage(f, -f.naturalWidth * fs / 2, 0, f.naturalWidth * fs, f.naturalHeight * fs);
+          const fh = shipH * 0.62; // flame length relative to the boss ship
+          const fs = fh / f.naturalHeight;
+          ctx.save(); ctx.translate(0, shipH / 2 - 4);
+          ctx.drawImage(f, -f.naturalWidth * fs / 2, 0, f.naturalWidth * fs, fh);
           ctx.restore();
         }
         ctx.restore();
