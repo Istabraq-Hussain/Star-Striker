@@ -23,7 +23,7 @@ python3 -m http.server 8000
 | P or Esc (or click the ❚❚ button top-right) | Pause / resume |
 | M | Toggle sound |
 | Enter | Start / retry |
-| 2 (title screen) or `?level=2` in the URL | Start directly at level 2 |
+| 1–9 (title screen) or `?level=N` in the URL | Start directly at level N (e.g. `?level=3` for the military-plating ground) |
 
 ### Touch controls (smartphones / tablets)
 
@@ -37,7 +37,7 @@ On touch devices the game shows on-screen controls automatically (the canvas sca
 | BOMB button | Bomb |
 | ❚❚ button (top-right) | Pause / resume |
 | ♪ button (top-left) | Toggle sound (same as M) |
-| Tap the screen / START button | Start / retry / next level (LV 2 button on the title screen starts level 2) |
+| Tap the screen / START button | Start / retry / next level (LV 2 / LV 3 buttons on the title screen) |
 
 > Sound note: browsers only allow audio after the first tap/keypress, so the game unlocks sound on your first tap (the START tap). Sound effects + music are on by default; toggle with ♪ / M.
 

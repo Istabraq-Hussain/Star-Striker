@@ -414,7 +414,7 @@
       const k = KEYMAP[n] || n;
       if (down) {
         game.keys[k] = true;
-        if (game.state === 'title' && (n === '1' || n === '2')) { game.startLevel = +n; game.level = game.startLevel; startGame(); return; }
+        if (game.state === 'title' && n >= '1' && n <= '9' && n.length === 1) { game.startLevel = +n; game.level = game.startLevel; startGame(); return; }
         if (game.state === 'title' || game.state === 'over') { if (n === 'enter') startGame(); return; }
         if (game.state === 'clear') { if (n === 'enter') nextLevel(); return; }
         if (game.state !== 'play') return;
@@ -680,7 +680,7 @@
       ctx.fillText('- VERTICAL SHOOT-EM-UP -', W / 2, H / 2 - 52);
       if (Math.floor(game.time * 2) % 2 === 0) {
         ctx.fillStyle = '#ffffff'; ctx.font = 'bold 18px monospace';
-        ctx.fillText(game.touch ? 'TAP SCREEN = LV1 · LV 2 BUTTON = LV2' : 'ENTER = LV1 · 2 = LV2', W / 2, H / 2 + 10);
+        ctx.fillText(game.touch ? 'TAP SCREEN = LV1 · LV 2 / LV 3 BUTTONS' : 'ENTER = LV1 · 2 = LV2 · 3 = LV3', W / 2, H / 2 + 10);
       }
       ctx.fillStyle = 'rgba(255,255,255,0.75)'; ctx.font = '13px monospace';
       const lines = game.touch
@@ -892,7 +892,7 @@
     const $ = id => document.getElementById(id);
     const stickEl = $('stick'), knobEl = $('stick-knob');
     const btnFire = $('btn-fire'), btnFocus = $('btn-focus'), btnBomb = $('btn-bomb');
-    const btnPause = $('btn-pause'), btnStart = $('btn-start'), btnLv2 = $('btn-lv2'), btnSound = $('btn-sound');
+    const btnPause = $('btn-pause'), btnStart = $('btn-start'), btnLv2 = $('btn-lv2'), btnLv3 = $('btn-lv3'), btnSound = $('btn-sound');
     if (isTouch && stickEl) {
       let stickId = null, ox = 0, oy = 0;
       const toGame = t => {
@@ -971,6 +971,7 @@
       bindTap(btnPause, 'p');
       bindTap(btnStart, 'enter');
       bindTap(btnLv2, '2');
+      bindTap(btnLv3, '3');
       bindTap(btnSound, 'm');
     }
     window.addEventListener('gesturestart', e => e.preventDefault()); // old iOS pinch-zoom
@@ -986,6 +987,7 @@
         btnStart.style.visibility = showStart ? 'visible' : 'hidden';
         btnStart.textContent = game.state === 'clear' ? 'NEXT LEVEL' : (game.state === 'over' ? 'RETRY' : 'START');
         if (btnLv2) btnLv2.style.visibility = game.state === 'title' ? 'visible' : 'hidden';
+        if (btnLv3) btnLv3.style.visibility = game.state === 'title' ? 'visible' : 'hidden';
         if (btnSound) btnSound.textContent = game.sound ? '♪' : '✕';
       }
       requestAnimationFrame(frame);

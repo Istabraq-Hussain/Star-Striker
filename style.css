@@ -118,8 +118,12 @@ body.touch #touch-ui { display: block; }
   font-size: clamp(14px, 5vmin, 24px);
 }
 #btn-lv2 {
-  left: 50%; top: 72%; transform: translate(-50%, -50%);
-  width: 32%; height: 7%; border-radius: 12px;
+  left: 33%; top: 72%; transform: translate(-50%, -50%);
+  width: 30%; height: 7%; border-radius: 12px;
+}
+#btn-lv3 {
+  left: 67%; top: 72%; transform: translate(-50%, -50%);
+  width: 30%; height: 7%; border-radius: 12px;
 }
 
 /* floating virtual stick, appears where you touch */
