@@ -28,13 +28,13 @@
       W, H, state: 'title', paused: false, sound: true, touch: false,
       time: 0, shake: 0, score: 0, hi: 0, wave: 0, waveTimer: 0,
       lives: 3, bombs: 3, weapon: 1, bossKills: 0, dropToggle: 0, musicT: 0,
-      level: startLevel, startLevel, focusMeter: 100, focusLock: false,
+      level: startLevel, startLevel, focusMeter: 100, focusLock: false, bgOff: 0,
       player: null, keys: {},
       bullets: [], ebullets: [], enemies: [], parts: [], powerups: [], spawns: [],
       boss: null, stars: [], sprites: {}, blasts: [],
     };
     if (typeof Image !== 'undefined') {
-      for (const name of ['player', 'player_left', 'player_left2', 'player_right', 'player_right2', 'bullet', 'special', 'blast', 'scout', 'ebullet', 'enemy_drone', 'enemy_weaver', 'enemy_tank', 'enemy_gunner', 'enemy_raider', 'enemy_stalker', 'enemy_brute', 'enemy_phantom', 'asteroid0', 'asteroid1', 'asteroid2', 'asteroid3', 'asteroid4', 'asteroid5', 'asteroid6', 'asteroid7', 'boss', 'flame0', 'flame1', 'flame2', 'flame3', 'flame4', 'flame5']) {
+      for (const name of ['player', 'player_left', 'player_left2', 'player_right', 'player_right2', 'bullet', 'special', 'blast', 'scout', 'ebullet', 'enemy_drone', 'enemy_weaver', 'enemy_tank', 'enemy_gunner', 'enemy_raider', 'enemy_stalker', 'enemy_brute', 'enemy_phantom', 'asteroid0', 'asteroid1', 'asteroid2', 'asteroid3', 'asteroid4', 'asteroid5', 'asteroid6', 'asteroid7', 'boss', 'flame0', 'flame1', 'flame2', 'flame3', 'flame4', 'flame5', 'bg0', 'bg1', 'bg2', 'bg3', 'bg4']) {
         const img = new Image();
         img.src = 'assets/sprites/' + name + '.png';
         game.sprites[name] = img;
@@ -266,6 +266,7 @@
         s.y += s.z * 55 * scroll * dt;
         if (s.y > H) { s.y = -2; s.x = rand(0, W); }
       }
+      game.bgOff += 85 * scroll * dt; // ground scroll (you fly over it)
       for (const pt of game.parts) {
         pt.t -= dt; pt.x += pt.vx * dt; pt.y += pt.vy * dt; pt.vx *= 0.98; pt.vy *= 0.98;
       }
@@ -743,6 +744,25 @@
       for (const s of game.stars) {
         ctx.fillStyle = s.z === 1 ? '#ffffff' : s.z === 0.6 ? '#9db4ff' : '#4a5a8a';
         ctx.fillRect(s.x, s.y, s.z * 2.2, s.z * 2.2);
+      }
+      // from level 3 you fly over a tiled surface; the surface rotates every level
+      // (LEVEL CLEAR -> next level picks the next PixelLab tileset tile)
+      if (game.level >= 3) {
+        const bname = 'bg' + ((game.level - 3) % 5);
+        if (spriteReady(bname)) {
+          const img = game.sprites[bname];
+          const ts = 64; // on-screen tile size
+          const s = ts / img.naturalWidth;
+          const off = ((game.bgOff % ts) + ts) % ts;
+          ctx.save();
+          ctx.globalAlpha = 0.5;
+          ctx.imageSmoothingEnabled = false;
+          for (let y = -ts + off; y < H; y += ts)
+            for (let x = 0; x < W; x += ts)
+              ctx.drawImage(img, x, y, img.naturalWidth * s, img.naturalHeight * s);
+          ctx.restore();
+          ctx.fillStyle = 'rgba(5,5,20,0.30)'; ctx.fillRect(0, 0, W, H); // keep gameplay readable
+        }
       }
       for (const u of game.powerups) drawPowerup(ctx, u);
       for (const e of game.enemies) drawEnemy(ctx, e);
