@@ -751,15 +751,14 @@
         const bname = 'bg' + ((game.level - 3) % 5);
         if (spriteReady(bname)) {
           const img = game.sprites[bname];
-          const ts = 64; // on-screen tile size
-          const s = ts / img.naturalWidth;
-          const off = ((game.bgOff % ts) + ts) % ts;
+          const s = W / img.naturalWidth;          // full tileset PNG, scaled to screen width
+          const sh = img.naturalHeight * s;
+          const off = ((game.bgOff % sh) + sh) % sh;
           ctx.save();
           ctx.globalAlpha = 0.5;
           ctx.imageSmoothingEnabled = false;
-          for (let y = -ts + off; y < H; y += ts)
-            for (let x = 0; x < W; x += ts)
-              ctx.drawImage(img, x, y, img.naturalWidth * s, img.naturalHeight * s);
+          ctx.drawImage(img, 0, off - sh, W, sh);  // wrap vertically while scrolling
+          ctx.drawImage(img, 0, off, W, sh);
           ctx.restore();
           ctx.fillStyle = 'rgba(5,5,20,0.30)'; ctx.fillRect(0, 0, W, H); // keep gameplay readable
         }

@@ -48,7 +48,7 @@ On touch devices the game shows on-screen controls automatically (the canvas sca
 - Boss every 5th wave: 5 rotating patterns (radial, aimed spread, spiral, double bloom rings, sine wave), drone summons, HP bar; killing the boss shows a LEVEL CLEAR screen and Enter starts the next (harder) level. Level 1 boss is the star; from level 2 the boss is your sprite ship with an animated engine flame (3 flicker frames) that **rotates to face the player**
 - Limited focus meter: drains while focusing, regenerates otherwise
 - Asteroid obstacles (from `asteroids.png`, 8 variants) drift in fast from level 2 onward (5+ per wave, scaling with level) — shoot them or dodge; they never shoot back
-- From **level 3** you fly over a tiled ground surface (PixelLab top-down tileset base tiles in `bg0–4.png`: military plating on level 3, then reference terrain, shimmering water, water, urban plating). The surface **rotates to the next tileset every time a level ends** (LEVEL CLEAR → next level)
+- From **level 3** you fly over a ground surface made of your PixelLab tileset PNGs (`bg0–4.png`, full sheets scaled to screen width, scrolling with wrap): level 3 is the **planet-with-colonies sheet** (`bg0.png`), then military machinery, reference terrain, shimmering water, water/wood — the surface **rotates to the next image every time a level ends** (LEVEL CLEAR → next level)
 - Weapon power-ups up to a 4-level spread, bombs, rare 1UP drops
 - Tiny 3px hitbox (focus mode reveals it) — classic bullet-hell feel
 - Pixel-art sprite player ship (purple & yellow, Moroccan-style wings) with left/right banking poses while moving, sprite enemies in 4 distinct colors, and sprite bullets (bolt / missile / enemy orb), with vector fallback if images aren't loaded
