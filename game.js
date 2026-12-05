@@ -571,10 +571,11 @@
         const fi = Math.floor(game.time * 10) % 6; // 6-frame flicker from the PixelLab flame set
         if (spriteReady('flame' + fi)) {
           const f = game.sprites['flame' + fi];
-          const fh = shipH * 0.62; // flame length relative to the boss ship
+          const fh = shipH * 0.34; // small flame tongue on the ONE big boss (not a second ship)
           const fs = fh / f.naturalHeight;
-          ctx.save(); ctx.translate(0, shipH / 2 - 4);
-          ctx.drawImage(f, -f.naturalWidth * fs / 2, 0, f.naturalWidth * fs, fh);
+          const fw = f.naturalWidth * fs * 0.7; // narrower so it reads as fire
+          ctx.save(); ctx.translate(0, shipH / 2 - 2);
+          ctx.drawImage(f, -fw / 2, 0, fw, fh);
           ctx.restore();
         }
         ctx.restore();
