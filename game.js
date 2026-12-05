@@ -566,18 +566,20 @@
         const ang = Math.atan2(game.player.x - b.x, -(game.player.y - b.y)); // rotate nose-up sprite to face the player
         ctx.rotate(ang);
         ctx.imageSmoothingEnabled = false;
-        ctx.drawImage(img, -img.naturalWidth * s / 2, -img.naturalHeight * s / 2, img.naturalWidth * s, img.naturalHeight * s);
         const shipH = img.naturalHeight * s;
+        // flame drawn BEHIND the ship first, starting inside its rear so it emerges
+        // from behind the hull -> one big ship with fire from behind, no second ship
         const fi = Math.floor(game.time * 10) % 6; // 6-frame flicker from the PixelLab flame set
         if (spriteReady('flame' + fi)) {
           const f = game.sprites['flame' + fi];
-          const fh = shipH * 0.34; // small flame tongue on the ONE big boss (not a second ship)
+          const fh = shipH * 0.5;
           const fs = fh / f.naturalHeight;
-          const fw = f.naturalWidth * fs * 0.7; // narrower so it reads as fire
-          ctx.save(); ctx.translate(0, shipH / 2 - 2);
+          const fw = f.naturalWidth * fs * 0.65; // narrow exhaust tongue
+          ctx.save(); ctx.translate(0, shipH / 2 - fh * 0.5);
           ctx.drawImage(f, -fw / 2, 0, fw, fh);
           ctx.restore();
         }
+        ctx.drawImage(img, -img.naturalWidth * s / 2, -img.naturalHeight * s / 2, img.naturalWidth * s, img.naturalHeight * s);
         ctx.restore();
         return;
       }
